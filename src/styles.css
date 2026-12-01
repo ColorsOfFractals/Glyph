@@ -1,0 +1,1139 @@
+:root {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #f5ce91;
+    background: #180b1d;
+    font-synthesis: none;
+    --gold: #e5ac58;
+    --ember: #ff9138;
+    --burgundy: #451527;
+    --ink: #49251a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+}
+
+button {
+    font: inherit;
+}
+
+.glyph-shell {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse at 50% 0%, #70223955, transparent 65%),
+        linear-gradient(135deg, #210d28, #390f22 50%, #180b1d);
+    border: 1px solid #a66b39;
+}
+
+.crown {
+    height: 72px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    background:
+        radial-gradient(ellipse at center, #782b3344, transparent 65%),
+        linear-gradient(#260d25, #3c1123);
+    border-bottom: 1px solid #a46b37;
+}
+
+.brand {
+    font-size: 34px;
+    letter-spacing: 12px;
+    color: #ffdb91;
+    text-shadow:
+        0 0 8px #ff922d,
+        0 0 25px #ff622b,
+        0 0 45px #bd365d;
+    white-space: nowrap;
+}
+
+.brand-symbol {
+    font-size: 22px;
+    letter-spacing: 0;
+    color: #ffb84b;
+}
+
+.crown-line {
+    width: 25%;
+    height: 1px;
+    background: linear-gradient(
+        90deg, transparent, #d58e42, transparent
+    );
+    box-shadow: 0 0 10px #ff7b36;
+}
+
+.menu-bar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 9px 22px;
+    font-size: 13px;
+    background: #290d20;
+    border-bottom: 1px solid #794329;
+}
+
+.menu-label {
+    color: #e7ac62;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.menu-divider {
+    width: 1px;
+    height: 16px;
+    background: #80502f;
+}
+
+.document-name {
+    color: #c69a79;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    background: linear-gradient(#4c192b, #2d0e21);
+    border-bottom: 2px solid #aa703c;
+    box-shadow: 0 5px 20px #0008;
+    z-index: 5;
+}
+
+.toolbar button {
+    min-width: 37px;
+    height: 33px;
+    padding: 0 11px;
+    color: #ffd38b;
+    border: 1px solid #986139;
+    border-radius: 4px;
+    background: linear-gradient(#602538, #351122);
+    box-shadow: inset 0 1px 0 #ffffff15;
+    cursor: pointer;
+    transition: 150ms ease;
+}
+
+.toolbar button:hover,
+.toolbar button.active {
+    background: linear-gradient(#8e3c2b, #54201f);
+    border-color: #ffba5d;
+    color: #fff1c5;
+    box-shadow:
+        inset 0 0 8px #ff8a2933,
+        0 0 12px #ff8a2944;
+}
+
+.separator {
+    height: 25px;
+    width: 1px;
+    margin: 0 6px;
+    background: #8e5737;
+}
+
+.workspace {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 180px;
+    gap: 12px;
+    padding: 18px 14px;
+    overflow: hidden;
+}
+
+#arcane-field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.side-panel {
+    position: relative;
+    align-self: start;
+    min-height: 220px;
+    background: linear-gradient(145deg, #451528ee, #230d21ee);
+    border: 1px solid #b07843;
+    border-radius: 5px;
+    box-shadow:
+        inset 0 0 20px #0006,
+        0 0 15px #ff7c2515;
+    overflow: hidden;
+}
+
+.panel-heading {
+    padding: 15px 12px;
+    text-align: center;
+    font-size: 18px;
+    color: #ffce80;
+    border-bottom: 1px solid #97603b;
+    text-shadow: 0 0 10px #ff8c3655;
+}
+
+.archive-item {
+    margin: 10px 6px;
+    padding: 11px 8px;
+    font-size: 13px;
+    border-radius: 3px;
+}
+
+.archive-item.selected {
+    color: #ffe2a7;
+    border: 1px solid #ac6938;
+    background: linear-gradient(90deg, #9a3c2655, transparent);
+    box-shadow: inset 3px 0 #f6a44d;
+}
+
+.side-ornament {
+    text-align: center;
+    font-size: 50px;
+    padding: 18px;
+    color: #d59146;
+    text-shadow: 0 0 18px #ff742b88;
+}
+
+.property {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #87522e44;
+}
+
+.property strong {
+    color: #ffd38b;
+}
+
+.scroll-area {
+    position: relative;
+    overflow: auto;
+    padding: 10px 18px 28px;
+    scrollbar-width: thin;
+    scrollbar-color: #a8693d #2c1025;
+}
+
+.scroll {
+    width: min(100%, 820px);
+    margin: 0 auto;
+    filter: drop-shadow(0 12px 18px #0009);
+}
+
+.parchment {
+    position: relative;
+    min-height: 880px;
+    padding: 55px 52px 70px;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 0% 0%, #a4512655, transparent 35%),
+        radial-gradient(ellipse at 100% 100%, #b3683155, transparent 40%),
+        repeating-linear-gradient(
+            32deg,
+            transparent 0px,
+            transparent 3px,
+            #7b421005 4px,
+            transparent 5px
+        ),
+        linear-gradient(
+            90deg,
+            #c78a43,
+            #f3c784 6%,
+            #ffe0a3 30%,
+            #f9d398 75%,
+            #c88b45
+        );
+    box-shadow:
+        inset 0 0 35px #82411766,
+        inset 0 0 8px #763918;
+}
+
+.paper-border {
+    position: absolute;
+    inset: 19px;
+    border: 1px solid #a56b37;
+    outline: 1px solid #b47b4544;
+    outline-offset: 4px;
+    pointer-events: none;
+}
+
+.scroll-roll {
+    height: 27px;
+    position: relative;
+    z-index: 2;
+    margin: 0 -12px;
+    border-radius: 12px 8px 8px 12px;
+    background: linear-gradient(
+        180deg,
+        #78411e,
+        #d99549 16%,
+        #ffdb93 35%,
+        #e8b36b 53%,
+        #b47135 75%,
+        #633018
+    );
+    box-shadow:
+        0 4px 8px #0008,
+        inset 0 1px 2px #fff5;
+}
+
+.scroll-roll::before,
+.scroll-roll::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 15px;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse,
+        #512711 12%,
+        #a7642d 30%,
+        #e6ac62 50%,
+        #8b4c24 75%
+    );
+}
+
+.scroll-roll::before { left: 0; }
+.scroll-roll::after { right: 0; }
+
+.corner {
+    position: absolute;
+    font-size: 35px;
+    color: #a45c29;
+    line-height: 1;
+    text-shadow: 0 0 7px #ffb33688;
+    pointer-events: none;
+}
+
+.tl { top: 24px; left: 24px; }
+.tr { top: 24px; right: 24px; transform: scaleX(-1); }
+.bl { bottom: 24px; left: 24px; transform: scaleY(-1); }
+.br { bottom: 24px; right: 24px; transform: scale(-1); }
+
+#editor {
+    position: relative;
+    z-index: 1;
+}
+
+.tiptap {
+    min-height: 730px;
+    outline: none;
+    font-size: 18px;
+    line-height: 1.75;
+    caret-color: #b34a16;
+    overflow-wrap: anywhere;
+}
+
+.tiptap h1 {
+    font-size: 36px;
+    font-weight: normal;
+    text-align: center;
+    color: #63291c;
+    line-height: 1.3;
+    margin: 0 0 18px;
+}
+
+.tiptap h2 {
+    font-size: 26px;
+    color: #713820;
+}
+
+.tiptap p {
+    margin: 0 0 14px;
+}
+
+.tiptap hr {
+    border: 0;
+    height: 1px;
+    margin: 20px 0 28px;
+    background: linear-gradient(
+        90deg, transparent, #a05b2a, transparent
+    );
+}
+
+.tiptap blockquote {
+    border-left: 3px solid #b47736;
+    padding-left: 20px;
+    margin-left: 0;
+    font-style: italic;
+}
+
+.tiptap ::selection {
+    background: #ad4d3255;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 12px;
+    color: #e4b77a;
+    background: linear-gradient(#421528, #240d20);
+    border-top: 1px solid #b07843;
+}
+
+@media (max-width: 1000px) {
+    .workspace {
+        grid-template-columns: 145px minmax(0, 1fr);
+    }
+
+    .properties {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .side-panel {
+        display: none;
+    }
+
+    .parchment {
+        padding: 48px 30px;
+    }
+
+    .brand {
+        font-size: 26px;
+    }
+}
+
+/* =========================================
+   GLYPH - THE GILDED CROWN
+   ========================================= */
+
+.crown {
+    position: relative;
+    height: 104px;
+    gap: 0;
+    overflow: hidden;
+    user-select: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 115%,
+            #ff9a3930,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 50% 0%,
+            #963c4a55,
+            transparent 60%
+        ),
+        linear-gradient(
+            180deg,
+            #180b20,
+            #48152c 45%,
+            #2d0e24
+        );
+    border-bottom: 3px double #d39750;
+    box-shadow:
+        inset 0 1px 0 #ffd38b66,
+        inset 0 -4px 12px #0008,
+        0 4px 16px #0007;
+}
+
+.crown-engraving {
+    position: absolute;
+    inset: 5px;
+    border: 1px solid #a56c3944;
+    outline: 1px solid #e6ad5d22;
+    outline-offset: 3px;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(
+            135deg,
+            transparent 0px,
+            transparent 7px,
+            #ffd18b04 8px,
+            transparent 9px
+        );
+}
+
+.crown-center {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    padding: 0 28px;
+    pointer-events: none;
+}
+
+.crown .brand {
+    font-size: 39px;
+    letter-spacing: 13px;
+    line-height: 1.2;
+    color: #ffda91;
+    background: linear-gradient(
+        180deg,
+        #fff4ce 5%,
+        #ffda91 30%,
+        #ce8235 62%,
+        #ffe4a6 90%
+    );
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter:
+        drop-shadow(0 2px 1px #5c2416)
+        drop-shadow(0 0 8px #ff8b3b88);
+    text-shadow: none;
+}
+
+.crown-subtitle {
+    margin-top: 5px;
+    color: #dba773;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px #ff8c37;
+}
+
+.crown-rosette {
+    position: absolute;
+    top: 50%;
+    width: 85px;
+    height: 85px;
+    transform: translateY(-50%);
+    color: #dca052;
+    pointer-events: none;
+    filter:
+        drop-shadow(0 0 4px #ff8d3655)
+        drop-shadow(0 0 12px #e9496255);
+}
+
+.crown-rosette.left {
+    left: 24px;
+}
+
+.crown-rosette.right {
+    right: 24px;
+}
+
+.crown-rosette svg {
+    width: 100%;
+    height: 100%;
+}
+
+.crown .crown-line {
+    position: relative;
+    width: 22%;
+    height: 5px;
+    background: linear-gradient(
+        180deg,
+        #5c301d,
+        #e6b36b 35%,
+        #8e4c27 65%,
+        #d0924d
+    );
+    box-shadow:
+        0 2px 4px #0009,
+        0 0 12px #ff7d3633;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.crown-line::before,
+.crown-line::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border: 1px solid #eab469;
+    background: linear-gradient(
+        135deg,
+        #ffdf9b,
+        #8d4426
+    );
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow: 0 0 7px #ff9c4d66;
+}
+
+.crown-line::before { left: 0; }
+.crown-line::after { right: 0; }
+
+.window-controls {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    display: flex;
+    gap: 5px;
+    z-index: 10;
+}
+
+.window-controls button {
+    width: 30px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    color: #f4c483;
+    border: 1px solid #ac7849;
+    border-radius: 3px;
+    background: linear-gradient(
+        #62283b,
+        #2b0d20
+    );
+    box-shadow:
+        inset 0 1px 0 #ffe3a522,
+        0 2px 3px #0006;
+    cursor: pointer;
+    transition: 150ms ease;
+}
+
+.window-controls button svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    fill: none;
+}
+
+.window-controls button:hover {
+    color: #fff1ca;
+    border-color: #ffd18b;
+    background: linear-gradient(
+        #99502f,
+        #4e1825
+    );
+    box-shadow: 0 0 12px #ff9a3855;
+}
+
+#win-close:hover {
+    background: linear-gradient(
+        #b9403e,
+        #5c1229
+    );
+    box-shadow: 0 0 12px #ff423c66;
+}
+
+@media (max-width: 900px) {
+    .crown-rosette {
+        width: 56px;
+        height: 56px;
+    }
+
+    .crown .crown-line {
+        width: 15%;
+    }
+
+    .crown .brand {
+        font-size: 30px;
+        letter-spacing: 8px;
+    }
+
+    .crown-subtitle {
+        letter-spacing: 2px;
+    }
+}
+
+/* Crown clearance refinement */
+
+.window-controls {
+    top: 4px;
+    right: 9px;
+}
+
+.window-controls button {
+    height: 22px;
+}
+
+.crown-rosette {
+    top: auto;
+    bottom: 7px;
+    width: 65px;
+    height: 65px;
+    transform: none;
+}
+
+
+/* =========================================
+   GLYPH - THE SCRIPTORIUM SEAL
+   ========================================= */
+
+.file-seal {
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    pointer-events: auto;
+    cursor: pointer;
+    transition:
+        color 180ms ease,
+        filter 180ms ease,
+        background 180ms ease;
+}
+
+.file-seal:hover,
+.file-seal.seal-active {
+    color: #ffe3a1;
+    background: radial-gradient(
+        circle,
+        #ff9d3733,
+        transparent 72%
+    );
+    filter:
+        drop-shadow(0 0 5px #ffbd62)
+        drop-shadow(0 0 15px #ff783d99);
+}
+
+.file-seal:focus-visible {
+    outline: 1px solid #ffdc96;
+    outline-offset: 4px;
+}
+
+.file-menu[hidden] {
+    display: none;
+}
+
+.file-menu {
+    position: fixed;
+    z-index: 100;
+    width: 270px;
+    padding: 7px;
+    color: #ffd69a;
+    border: 1px solid #dca05c;
+    border-radius: 5px;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #87382f44,
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            #4e192f,
+            #260d21 75%
+        );
+    box-shadow:
+        inset 0 0 0 3px #210c1e,
+        inset 0 0 0 4px #a46a3c66,
+        0 12px 28px #000b,
+        0 0 18px #ff963322;
+    animation: seal-open 140ms ease-out;
+}
+
+@keyframes seal-open {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.file-menu-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 4px;
+    color: #ffd18a;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 9px #ff8e37;
+    border-bottom: 1px solid #9d663d;
+    margin-bottom: 5px;
+}
+
+.file-menu-heading span {
+    font-size: 17px;
+    color: #e9a74f;
+}
+
+.file-menu button {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 10px;
+    text-align: left;
+    color: #f8ce92;
+    font-size: 14px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.file-menu button:not(:disabled):hover,
+.file-menu button:not(:disabled):focus-visible {
+    border-color: #d79850;
+    background: linear-gradient(
+        90deg,
+        #99512f,
+        #642437
+    );
+    color: #fff0c4;
+    box-shadow: inset 0 0 12px #ff9b3022;
+    outline: none;
+}
+
+.file-menu button:disabled {
+    opacity: 0.38;
+    cursor: default;
+}
+
+.file-icon {
+    color: #efb667;
+    text-align: center;
+    font-size: 20px;
+}
+
+.file-menu kbd {
+    color: #c69c77;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.file-divider {
+    height: 1px;
+    margin: 4px 8px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #b77a4166,
+        transparent
+    );
+}
+
+
+/* =========================================
+   GLYPH - ARCANE SPINDLES
+   ========================================= */
+
+.scroll-roll {
+    height: 38px;
+    margin: 0 -10px;
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    user-select: none;
+}
+
+.scroll-roll::before,
+.scroll-roll::after {
+    display: none;
+}
+
+.spindle-shaft {
+    position: absolute;
+    inset: 3px 12px;
+    border: 1px solid #e4af64;
+    border-radius: 6px;
+    background: linear-gradient(
+        180deg,
+        #68351e 0%,
+        #c38a43 14%,
+        #ffe2a0 28%,
+        #edba6e 39%,
+        #ad6b32 58%,
+        #63301d 80%,
+        #a36a35 100%
+    );
+    box-shadow:
+        0 4px 7px #000a,
+        inset 0 1px 1px #fff4c5,
+        inset 0 -2px 3px #3b1418;
+}
+
+.spindle-lacquer {
+    position: absolute;
+    inset: 5px 24px;
+    border: 1px solid #e1a65c;
+    border-radius: 3px;
+    background:
+        repeating-linear-gradient(
+            105deg,
+            transparent 0px,
+            #ffba7209 2px,
+            transparent 5px
+        ),
+        linear-gradient(
+            180deg,
+            #2a0c23,
+            #8b3546 27%,
+            #a44b4e 40%,
+            #5b1b32 68%,
+            #290c21
+        );
+    box-shadow:
+        inset 0 2px 3px #0008,
+        inset 0 -1px 1px #e6ac5c55;
+}
+
+.spindle-engraving {
+    position: absolute;
+    inset: 6px 26px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='20' viewBox='0 0 36 20'%3E%3Cg fill='none' stroke='%23e4b56c' stroke-width='.8'%3E%3Cpath d='M0 10 Q9 -4 18 10 Q27 24 36 10 M0 10 Q9 24 18 10 Q27 -4 36 10'/%3E%3Cpath d='M4 10 Q9 2 14 10 Q9 18 4 10 M22 10 Q27 2 32 10 Q27 18 22 10' opacity='.6'/%3E%3C/g%3E%3Cg fill='%23ffd58a'%3E%3Ccircle cx='9' cy='10' r='1.5'/%3E%3Ccircle cx='27' cy='10' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center;
+    background-size: 36px 100%;
+    filter: drop-shadow(0 1px 0 #341020);
+    opacity: 0.9;
+}
+
+.spindle-rail {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    height: 2px;
+    background: linear-gradient(
+        180deg,
+        #fff0b4,
+        #a15e2b
+    );
+    box-shadow: 0 1px 2px #0007;
+}
+
+.spindle-rail.upper {
+    top: 3px;
+}
+
+.spindle-rail.lower {
+    bottom: 3px;
+}
+
+.spindle-collar {
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    width: 18px;
+    z-index: 2;
+    border: 1px solid #e7b46b;
+    border-radius: 4px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #66331e 0px,
+            #e4ad61 2px,
+            #fff0b0 3px,
+            #ac6a32 5px,
+            #71371f 6px
+        );
+    box-shadow:
+        0 2px 5px #0009,
+        inset 0 2px 3px #fff5,
+        inset 0 -3px 4px #0006;
+}
+
+.spindle-collar.left {
+    left: 30px;
+}
+
+.spindle-collar.right {
+    right: 30px;
+}
+
+.spindle-fitting {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    clip-path: polygon(
+        20% 0%, 80% 0%,
+        100% 20%, 100% 80%,
+        80% 100%, 20% 100%,
+        0% 80%, 0% 20%
+    );
+    background: linear-gradient(
+        135deg,
+        #fff0b7 0%,
+        #b67a37 20%,
+        #f5cf85 38%,
+        #875024 60%,
+        #e5af60 80%,
+        #6d331e 100%
+    );
+}
+
+.spindle-fitting.left {
+    left: -2px;
+}
+
+.spindle-fitting.right {
+    right: -2px;
+}
+
+.spindle-fitting.center {
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+}
+
+.fitting-inset {
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    display: grid;
+    place-items: center;
+    border: 1px solid #f4cb80;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #70233c,
+        #2a0c22 75%
+    );
+    box-shadow:
+        inset 0 0 4px #000,
+        0 0 2px #5c2d1b;
+}
+
+.fitting-inset svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 3px #ff9b3b99);
+}
+
+.scroll-roll.top {
+    filter: drop-shadow(0 4px 3px #38150d88);
+}
+
+.scroll-roll.bottom {
+    filter: drop-shadow(0 3px 3px #0009);
+}
+
+.scroll-area {
+    padding-top: 16px;
+    padding-bottom: 34px;
+}
+
+/* =========================================
+   GLYPH - ILLUSTRATED SCROLLS
+   ========================================= */
+
+#editor .tiptap img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 18px auto;
+    box-sizing: border-box;
+    border: 2px solid #9e6335;
+    border-radius: 3px;
+    box-shadow:
+        0 0 0 2px #e5b66e,
+        0 5px 12px #54241144;
+}
+
+#editor .tiptap img.ProseMirror-selectednode {
+    outline: 2px solid #a65436;
+    outline-offset: 5px;
+}
+
+/* =========================================
+   GLYPH - ILLUSTRATOR
+   ========================================= */
+
+#editor [data-resize-container] {
+    max-width: 100%;
+}
+
+#editor [data-resize-wrapper] {
+    max-width: 100%;
+    position: relative;
+}
+
+#editor [data-resize-wrapper] img {
+    margin: 0;
+    max-width: 100%;
+    height: auto;
+}
+
+#editor [data-resize-handle] {
+    width: 11px;
+    height: 11px;
+    background: linear-gradient(
+        135deg,
+        #fff0b4,
+        #d79a42,
+        #a35b29
+    );
+    border: 1px solid #78371f;
+    border-radius: 2px;
+    box-shadow: 0 0 5px #ffb94b88;
+    z-index: 5;
+}
+
+#editor [data-resize-handle]:hover {
+    background: #fff0b4;
+    box-shadow: 0 0 8px #ffb94b;
+}
+
+/* =========================================
+   GLYPH - SAPPHIRE CURSORS
+   ========================================= */
+
+#editor [data-resize-handle] {
+    transition:
+        background 120ms ease,
+        box-shadow 120ms ease;
+}
+
+#editor [data-resize-handle]:hover {
+    background: radial-gradient(
+        circle,
+        #e0faff,
+        #38bdf8 45%,
+        #185acb 100%
+    );
+    border-color: #164b9c;
+    box-shadow:
+        0 0 5px #38bdf8,
+        0 0 10px #168bffaa;
+}
+
+#editor [data-resize-handle="top-left"],
+#editor [data-resize-handle="bottom-right"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 4 H14 L10 8 L24 22 L28 18 V28 H18 L22 24 L8 10 L4 14 Z' fill='%23168bff' stroke='%23dcfaff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 16 16, nwse-resize !important;
+}
+
+#editor [data-resize-handle="top-right"],
+#editor [data-resize-handle="bottom-left"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='translate(32 0) scale(-1 1)'%3E%3Cpath d='M4 4 H14 L10 8 L24 22 L28 18 V28 H18 L22 24 L8 10 L4 14 Z' fill='%23168bff' stroke='%23dcfaff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") 16 16, nesw-resize !important;
+}
+
+/* =========================================
+   GLYPH - SAPPHIRE DRAG LOCK
+   ========================================= */
+
+body.sapphire-dragging,
+body.sapphire-dragging * {
+    cursor: var(--sapphire-drag-cursor) !important;
+}
+
+body.sapphire-dragging #editor [data-resize-handle].sapphire-active {
+    background: radial-gradient(
+        circle,
+        #e0faff,
+        #38bdf8 45%,
+        #185acb 100%
+    );
+    border-color: #164b9c;
+    box-shadow:
+        0 0 5px #38bdf8,
+        0 0 10px #168bffaa;
+}
