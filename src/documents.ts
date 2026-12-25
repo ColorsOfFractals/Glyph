@@ -139,6 +139,7 @@ export async function importWord(path: string) {
     return {
         title: scrollName(path),
         html: parsed.body.innerHTML,
+        bytes,
         messages: result.messages
     }
 }

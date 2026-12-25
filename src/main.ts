@@ -1,3 +1,7 @@
+import { appendWord, appendedNodes } from './wordAppend'
+import { invoke } from '@tauri-apps/api/core'
+import { patchWord } from './wordPatch'
+
 import Image from '@tiptap/extension-image'
 import { EditorState } from '@tiptap/pm/state'
 import {
@@ -204,7 +208,7 @@ app.innerHTML = `
         <footer class="status-bar">
             <span>◇ The First Scroll</span>
             <span id="word-count">0 words</span>
-            <span>GLYPH &middot; 0.1.0</span>
+            <span>GLYPH &middot; 0.1.1</span>
         </footer>
     </div>
 `
@@ -449,6 +453,7 @@ document.addEventListener('mousedown', event => {
 })
 
 // Scriptorium document state
+let activeWordBytes: Uint8Array | null = null
 let activeScrollPath: string | null = null
 let activeScrollTitle = 'The First Scroll'
 let scrollCreatedAt = new Date().toISOString()
@@ -501,6 +506,7 @@ function newScroll() {
     editor.commands.clearContent(false)
     resetScrollHistory()
 
+    activeWordBytes = null
     activeScrollPath = null
     activeScrollTitle = 'Untitled Scroll'
     scrollCreatedAt = new Date().toISOString()
@@ -527,6 +533,7 @@ async function openScroll() {
             errorOnInvalidContent: true
         })
 
+        activeWordBytes = null
         activeScrollPath = path
         activeScrollTitle = scroll.title
         scrollCreatedAt = scroll.createdAt
@@ -539,10 +546,11 @@ async function openScroll() {
             emitUpdate: false
         })
 
-        activeScrollPath = null
+        activeWordBytes = scroll.bytes
+        activeScrollPath = path
         activeScrollTitle = scroll.title
         scrollCreatedAt = new Date().toISOString()
-        requiresSave = true
+        requiresSave = false
 
         if (scroll.messages.length) {
             console.warn('Word import messages:', scroll.messages)
@@ -561,6 +569,32 @@ async function openScroll() {
 }
 
 async function saveScroll(saveAs = false) {
+    if (!saveAs && activeWordBytes && activeScrollPath) {
+        if (!isScrollDirty()) return
+
+        const content = editor.getJSON()
+        const baseline = JSON.parse(savedSnapshot)
+        const additions = appendedNodes(baseline, content)
+
+        const replacement = additions
+            ? await appendWord(activeWordBytes, additions)
+            : await patchWord(activeWordBytes, baseline, content)
+
+        const backup = await invoke<string>('replace_word', {
+            path: activeScrollPath,
+            expected: Array.from(activeWordBytes),
+            replacement: Array.from(replacement)
+        })
+
+        activeWordBytes = replacement
+        savedSnapshot = JSON.stringify(content)
+        requiresSave = false
+
+        console.info('Word recovery copy:', backup)
+        refreshScrollIdentity()
+        return
+    }
+
     let path = activeScrollPath
 
     if (!path || saveAs) {
@@ -584,6 +618,7 @@ async function saveScroll(saveAs = false) {
         scrollCreatedAt
     )
 
+    activeWordBytes = null
     activeScrollPath = path
     activeScrollTitle = saved.title
     scrollCreatedAt = saved.createdAt
